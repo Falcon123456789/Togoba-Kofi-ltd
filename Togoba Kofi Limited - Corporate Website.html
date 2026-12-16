@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Togoba Kofi Limited | Highland Coffee Excellence — Papua New Guinea</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coffee: {
+              950: '#160C08',
+              900: '#1E110B',
+              800: '#2C1A12',
+              700: '#3E261B',
+              600: '#583728',
+              200: '#E5D8CE',
+              100: '#F3ECE6',
+            },
+            forest: {
+              950: '#0D1E15',
+              900: '#132A1E',
+              800: '#1B3B2B',
+              700: '#254F3A',
+              600: '#33694E',
+              100: '#E6EFEA',
+            },
+            gold: {
+              600: '#A67F1B',
+              500: '#C59B27',
+              400: '#D6B040',
+              300: '#E5C158',
+              200: '#F2DC96',
+              100: '#FBF5E2',
+            },
+            cream: {
+              DEFAULT: '#F9F6F0',
+              dark: '#EFE9DE',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          backgroundImage: {
+            'gold-gradient': 'linear-gradient(135deg, #C59B27 0%, #E5C158 50%, #B38B1E 100%)',
+            'hero-overlay': 'linear-gradient(to right, rgba(22, 12, 8, 0.92) 0%, rgba(30, 17, 11, 0.78) 55%, rgba(19, 42, 30, 0.65) 100%)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle grain texture & editorial refinements */
+    body {
+      background-color: #F9F6F0;
+      color: #1E110B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .gold-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C59B27, transparent);
+    }
+
+    .nav-link-active {
+      color: #E5C158 !important;
+      position: relative;
+    }
+    .nav-link-active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #C59B27;
+      border-radius: 999px;
+    }
+
+    /* Smooth view transitions */
+    .page-section {
+      display: none;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1E110B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #583728;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C59B27;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-coffee-950">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-coffee-950 text-coffee-200 text-xs py-2 px-4 border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+        <span>Nebilyer Valley &bull; Western Highlands Province, Papua New Guinea (1,600m – 1,950m MASL)</span>
+      </div>
+      <div class="flex items-center gap-4 text-gold-300 font-medium">
+        <button onclick="navigateTo('products')" class="hover:underline">2026 Highland Harvest Allocation Open</button>
+        <span class="text-coffee-600">|</span>
+        <button onclick="openTradeModal('General Trade & Export Inquiry')" class="hover:underline flex items-center gap-1">
+          <span>Export &amp; Wholesale Desk</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN STICKY HEADER NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-coffee-900/95 backdrop-blur-md border-b border-gold-500/20 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+          <!-- Custom SVG Emblem: Highland Peak + Coffee Bean + Gold Crest -->
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-forest-800 to-coffee-800 border border-gold-500/50 flex items-center justify-center shadow-inner group-hover:border-gold-400 transition">
+            <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 30L15 13L22 23L27 16L35 30H5Z" stroke="#E5C158" stroke-width="2" stroke-linejoin="round"/>
+              <ellipse cx="20" cy="24" rx="4.5" ry="6.5" transform="rotate(-22 20 24)" fill="#2C1A12" stroke="#C59B27" stroke-width="1.6"/>
+              <path d="M18.5 18.5C20.5 21.5 19.5 26 21.5 29.5" stroke="#E5C158" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-wide text-white leading-none">
+              TOGOBA KOFI
+            </span>
+            <span class="block text-[10px] uppercase tracking-[0.26em] text-gold-400 font-semibold mt-1">
+              Limited &bull; Papua New Guinea
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-coffee-100">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-btn hover:text-gold-300 transition py-1">Home</button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-btn hover:text-gold-300 transition py-1">About Us</button>
+          <button data-nav="products" onclick="navigateTo('products')" class="nav-btn hover:text-gold-300 transition py-1">Our Products</button>
+          <button data-nav="operations" onclick="navigateTo('operations')" class="nav-btn hover:text-gold-300 transition py-1">Coffee Operations</button>
+          <button data-nav="farmers" onclick="navigateTo('farmers')" class="nav-btn hover:text-gold-300 transition py-1">Farmers</button>
+          <button data-nav="news" onclick="navigateTo('news')" class="nav-btn hover:text-gold-300 transition py-1">News &amp; Updates</button>
+          <button data-nav="sustainability" onclick="navigateTo('sustainability')" class="nav-btn hover:text-gold-300 transition py-1">Sustainability</button>
+        </nav>
+
+        <!-- Right CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="openTradeModal('Wholesale & Export Inquiry')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-coffee-950 font-semibold text-xs uppercase tracking-wider transition shadow-md">
+            <span>Trade Inquiry</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg bg-coffee-800 text-gold-300 border border-gold-500/30 hover:bg-coffee-700 transition">
+            <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+            <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-coffee-950 border-t border-gold-500/20 px-4 pt-4 pb-6 space-y-2 shadow-2xl">
+      <button data-nav="home" onclick="navigateTo('home')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-coffee-100 hover:bg-coffee-800 font-medium">Home</button>
+      <button data-nav="about" onclick="navigateTo('about')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-coffee-100 hover:bg-coffee-800 font-medium">About Us</button>
+      <button data-nav="products" onclick="navigateTo('products')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-coffee-100 hover:bg-coffee-800 font-medium">Our Products</button>
+      <button data-nav="operations" onclick="navigateTo('operations')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-coffee-100 hover:bg-coffee-800 font-medium">Coffee Operations</button>
+      <button data-nav="farmers" onclick="navigateTo('farmers')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-coffee-100 hover:bg-coffee-800 font-medium">Farmers</button>
+      <button data-nav="news" onclick="navigateTo('news')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-coffee-100 hover:bg-coffee-800 font-medium">News &amp; Updates</button>
+      <button data-nav="sustainability" onclick="navigateTo('sustainability')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-coffee-100 hover:bg-coffee-800 font-medium">Sustainability</button>
+      <div class="pt-3 border-t border-coffee-800">
+        <button onclick="openTradeModal('Trade & Distribution Inquiry'); toggleMobileMenu();" class="w-full py-3 rounded-lg bg-gold-500 text-coffee-950 font-bold text-sm uppercase tracking-wider">
+          Request Trade Quote
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: HOME                                                          -->
+  <!-- ===================================================================== -->
+  <main id="page-home" class="page-section active">
+    <!-- Hero Section -->
+    <section class="relative min-h-[86vh] flex items-center bg-coffee-950 overflow-hidden">
+      <!-- Background Plantation Photography -->
+      <img
+        src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=2000&q=80"
+        onerror="this.src='https://placehold.co/1920x1080/1E110B/C59B27?text=Nebilyer+Valley+Highland+Coffee'"
+        alt="Misty Highland Coffee Plantation in Papua New Guinea"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-55 scale-105"
+      />
+      <div class="absolute inset-0 bg-hero-overlay"></div>
+
+      <!-- Decorative Gold Geometric Frame Accent -->
+      <div class="hidden xl:block absolute right-12 top-16 bottom-16 w-96 border border-gold-500/25 rounded-2xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-forest-900/90 border border-gold-500/40 text-gold-300 text-xs uppercase tracking-[0.2em] font-semibold">
+              <i data-lucide="mountain" class="w-3.5 h-3.5 text-gold-400"></i>
+              <span>Born in the Nebilyer Valley &bull; PNG</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.06]">
+              Pure Highland Arabica, Crafted from <span class="text-transparent bg-clip-text bg-gold-gradient italic">Volcanic Soil.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-coffee-100/90 max-w-2xl leading-relaxed font-light">
+              From the mist-draped ridges of Togoba and the fertile Nebilyer Valley in Papua New Guinea's Western Highlands, Togoba Kofi Limited unites smallholder farming heritage with state-of-the-art roasting and manufacturing.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-3">
+              <button onclick="navigateTo('products')" class="px-7 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-coffee-950 font-bold text-sm uppercase tracking-wider shadow-xl shadow-coffee-950/50 transition flex items-center gap-2.5">
+                <span>Explore Our Coffee</span>
+                <i data-lucide="coffee" class="w-4 h-4"></i>
+              </button>
+              <button onclick="navigateTo('operations')" class="px-7 py-4 rounded-xl bg-forest-800/90 hover:bg-forest-700 text-white border border-gold-500/30 font-semibold text-sm uppercase tracking-wider transition flex items-center gap-2.5">
+                <span>Our Operations</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Right Showcase Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-coffee-900/85 backdrop-blur-md border border-gold-500/30 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+              <div class="flex items-center justify-between border-b border-gold-500/20 pb-4">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Flagship Origin</span>
+                  <h2 class="font-serif text-2xl text-white font-semibold">Nebilyer &amp; Togoba Estates</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-forest-800 text-gold-300 text-xs font-semibold border border-gold-500/30">
+                  100% PNG Arabica
+                </span>
+              </div>
+
+              <div class="relative h-52 rounded-xl overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?auto=format&fit=crop&w=900&q=80"
+                  onerror="this.src='https://placehold.co/800x500/2C1A12/E5C158?text=Ripe+PNG+Arabica+Cherries'"
+                  alt="Ripe Red Arabica Coffee Cherries"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute bottom-3 left-3 right-3 bg-coffee-950/85 backdrop-blur-sm px-3.5 py-2 rounded-lg border border-gold-500/20 flex justify-between items-center text-xs text-coffee-100">
+                  <span>Varietals: Typica, Bourbon &amp; Arusha</span>
+                  <span class="text-gold-400 font-semibold">SHG Grade</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 text-sm">
+                <div class="p-3.5 rounded-xl bg-coffee-800/70 border border-coffee-700">
+                  <span class="block text-xs text-coffee-200">Elevation Range</span>
+                  <span class="font-serif text-xl font-bold text-gold-300">1,600 – 1,950m</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-forest-900/80 border border-forest-700">
+                  <span class="block text-xs text-coffee-200">Cupping Profile</span>
+                  <span class="font-serif text-xl font-bold text-gold-300">86.5+ Specialty</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics Strip -->
+    <section class="bg-forest-900 border-y border-gold-500/25 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          <div class="space-y-1">
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">4,200+</div>
+            <div class="text-xs uppercase tracking-widest text-coffee-100 font-medium">Partner Smallholder Farmers</div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">1,850m</div>
+            <div class="text-xs uppercase tracking-widest text-coffee-100 font-medium">Average Highland Altitude</div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">100%</div>
+            <div class="text-xs uppercase tracking-widest text-coffee-100 font-medium">Single-Origin PNG Arabica</div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">Direct</div>
+            <div class="text-xs uppercase tracking-widest text-coffee-100 font-medium">Farm-Gate Trade &amp; Roasting</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company Introduction Section -->
+    <section class="py-20 lg:py-28 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-6 relative">
+            <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+              <img
+                src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1000&q=80"
+                onerror="this.src='https://placehold.co/900x700/1B3B2B/E5C158?text=Western+Highlands+Coffee+Roasting'"
+                alt="Freshly Roasted Coffee Beans at Togoba Kofi"
+                class="w-full h-[440px] object-cover"
+              />
+            </div>
+            <!-- Overlapping Forest Green Callout Card -->
+            <div class="mt-6 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 bg-forest-900 text-white p-6 rounded-2xl shadow-xl border border-gold-500/30 max-w-xs">
+              <p class="font-serif italic text-xl text-gold-300 leading-snug">
+                “Rooted in Togoba soil, roasted for Papua New Guinea and the world.”
+              </p>
+              <span class="block text-xs uppercase tracking-widest text-coffee-200 mt-3">Western Highlands Province</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6">
+            <span class="text-xs uppercase tracking-[0.25em] text-forest-700 font-bold">Welcome to Togoba Kofi Limited</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-bold text-coffee-900 leading-tight">
+              Elevating Papua New Guinea’s Finest Highland Harvest
+            </h2>
+            <p class="text-coffee-700 leading-relaxed text-base sm:text-lg">
+              Headquartered at Togoba on the gateway to the fertile Nebilyer Valley near Mount Hagen, <strong>Togoba Kofi Limited</strong> is a vertically integrated Papua New Guinean coffee enterprise. We bridge the gap between dedicated highland smallholder growers and discerning domestic and international coffee drinkers.
+            </p>
+            <p class="text-coffee-700 leading-relaxed">
+              Blessed with mineral-rich volcanic loam, cool mountain nights, and abundant highland rainfall, our partner gardens produce dense, complex Arabica cherries. Through our modern wet-milling, hulling, and roasting facilities, every batch is processed to preserve clarity, sweetness, and body.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="flex items-start gap-3">
+                <div class="p-2.5 rounded-lg bg-forest-100 text-forest-800 mt-0.5">
+                  <i data-lucide="sprout" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-coffee-900 text-sm">Volcanic Terroir</h4>
+                  <p class="text-xs text-coffee-600 mt-0.5">Shade-grown under native casuarina and albizia canopy.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="p-2.5 rounded-lg bg-gold-100 text-gold-600 mt-0.5">
+                  <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-coffee-900 text-sm">Modern Manufacturing</h4>
+                  <p class="text-xs text-coffee-600 mt-0.5">Precision roasting, grinding, and nitrogen-flushed packing.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <button onclick="navigateTo('about')" class="inline-flex items-center gap-2 text-forest-800 font-bold text-sm uppercase tracking-wider hover:text-gold-600 transition group">
+                <span>Discover Our Story &amp; Leadership</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Coffee Showcase: Nambawan Shot & Nebilyer -->
+    <section class="py-20 lg:py-28 bg-coffee-900 text-white relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Signature Releases</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mt-2">
+              Featured Highland Coffees
+            </h2>
+          </div>
+          <button onclick="navigateTo('products')" class="self-start md:self-auto px-6 py-3 rounded-xl border border-gold-500/40 text-gold-300 hover:bg-gold-500 hover:text-coffee-950 font-semibold text-xs uppercase tracking-wider transition">
+            View Full Product Portfolio
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+          <!-- Featured Product 1: Nambawan Shot -->
+          <div class="bg-coffee-800/80 border border-gold-500/25 rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between group hover:border-gold-400/60 transition">
+            <div>
+              <div class="relative h-72 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1000&q=80"
+                  onerror="this.src='https://placehold.co/800x600/2C1A12/E5C158?text=Nambawan+Shot+Espresso'"
+                  alt="Nambawan Shot Rich Crema Espresso"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-gold-500 text-coffee-950 text-xs font-bold uppercase tracking-wider shadow">
+                  PNG Everyday Favourite
+                </div>
+              </div>
+              <div class="p-8 space-y-4">
+                <div class="flex justify-between items-start gap-4">
+                  <div>
+                    <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Bold Roast &amp; Instant Range</span>
+                    <h3 class="font-serif text-3xl font-bold text-white mt-1">Nambawan Shot</h3>
+                  </div>
+                  <span class="px-3 py-1 rounded-lg bg-coffee-950 text-gold-300 text-xs font-medium border border-coffee-700">Dark-Medium</span>
+                </div>
+                <p class="text-coffee-100/85 text-sm leading-relaxed">
+                  Crafted for Papua New Guinea’s bold coffee lovers. Nambawan Shot delivers an unmistakable full-bodied kick with rich dark cocoa notes, toasted hazelnut warmth, and a smooth, lingering finish—available in both roast-and-ground and convenient single-serve sachets.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <span class="px-3 py-1 rounded-full bg-coffee-900/90 text-gold-200 text-xs border border-gold-500/20">Dark Cocoa</span>
+                  <span class="px-3 py-1 rounded-full bg-coffee-900/90 text-gold-200 text-xs border border-gold-500/20">Roasted Molasses</span>
+                  <span class="px-3 py-1 rounded-full bg-coffee-900/90 text-gold-200 text-xs border border-gold-500/20">Rich Crema</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-8 pb-8 pt-2 flex items-center justify-between gap-4">
+              <button onclick="openProductDetail('nambawan')" class="text-gold-400 hover:text-gold-300 font-semibold text-sm flex items-center gap-1.5">
+                <span>Product Specifications</span>
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+              <button onclick="openTradeModal('Nambawan Shot Wholesale Order')" class="px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-coffee-950 font-bold text-xs uppercase tracking-wider transition">
+                Order / Inquire
+              </button>
+            </div>
+          </div>
+
+          <!-- Featured Product 2: Nebilyer -->
+          <div class="bg-forest-900/85 border border-gold-500/25 rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between group hover:border-gold-400/60 transition">
+            <div>
+              <div class="relative h-72 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80"
+                  onerror="this.src='https://placehold.co/800x600/132A1E/E5C158?text=Nebilyer+Single+Origin+Reserve'"
+                  alt="Nebilyer Single Origin Reserve Coffee"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-forest-800 text-gold-300 border border-gold-400/50 text-xs font-bold uppercase tracking-wider shadow">
+                  Single-Origin Reserve
+                </div>
+              </div>
+              <div class="p-8 space-y-4">
+                <div class="flex justify-between items-start gap-4">
+                  <div>
+                    <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">1,800m+ High-Altitude Microlot</span>
+                    <h3 class="font-serif text-3xl font-bold text-white mt-1">Nebilyer Estate Reserve</h3>
+                  </div>
+                  <span class="px-3 py-1 rounded-lg bg-forest-950 text-gold-300 text-xs font-medium border border-forest-700">Medium Roast</span>
+                </div>
+                <p class="text-coffee-100/85 text-sm leading-relaxed">
+                  Harvested exclusively from hand-picked red cherries along the upper Nebilyer River slopes. Washed in crisp mountain spring water and patio sun-dried, Nebilyer reveals vibrant stone-fruit acidity, wildflower honey sweetness, and a silky caramel finish.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <span class="px-3 py-1 rounded-full bg-forest-950/90 text-gold-200 text-xs border border-gold-500/20">Highland Honey</span>
+                  <span class="px-3 py-1 rounded-full bg-forest-950/90 text-gold-200 text-xs border border-gold-500/20">Ripe Stone Fruit</span>
+                  <span class="px-3 py-1 rounded-full bg-forest-950/90 text-gold-200 text-xs border border-gold-500/20">Silky Caramel</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-8 pb-8 pt-2 flex items-center justify-between gap-4">
+              <button onclick="openProductDetail('nebilyer')" class="text-gold-400 hover:text-gold-300 font-semibold text-sm flex items-center gap-1.5">
+                <span>Product Specifications</span>
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+              <button onclick="openTradeModal('Nebilyer Estate Reserve Inquiry')" class="px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-coffee-950 font-bold text-xs uppercase tracking-wider transition">
+                Order / Inquire
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Chain & Community Preview Banner -->
+    <section class="py-20 bg-cream-dark border-t border-coffee-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-r from-forest-900 via-forest-800 to-coffee-900 rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl border border-gold-500/30 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-bold">Empowering Highland Communities</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
+              Every Cup Sustains Nebilyer Valley Farming Families
+            </h2>
+            <p class="text-coffee-100/90 text-base leading-relaxed max-w-2xl">
+              Through transparent farm-gate pricing, free high-yield seedling nurseries, and clean water infrastructure, Togoba Kofi Limited ensures prosperity grows alongside every coffee tree.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
+            <button onclick="navigateTo('farmers')" class="px-6 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-coffee-950 font-bold text-xs uppercase tracking-wider text-center transition shadow-lg">
+              Meet Our Partner Farmers
+            </button>
+            <button onclick="navigateTo('sustainability')" class="px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs uppercase tracking-wider text-center transition">
+              Our Sustainability Charter
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: ABOUT US                                                      -->
+  <!-- ===================================================================== -->
+  <section id="page-about" class="page-section">
+    <!-- Page Header Banner -->
+    <div class="bg-coffee-950 text-white py-20 border-b border-gold-500/20 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Our Heritage &amp; Governance</span>
+        <h1 class="font-serif text-4xl sm:text-6xl font-bold mt-2">About Togoba Kofi Limited</h1>
+        <p class="text-coffee-200 max-w-2xl mt-4 text-lg font-light">
+          A proud Papua New Guinean agribusiness rooted in the Western Highlands, dedicated to world-class coffee processing, value-added manufacturing, and rural economic empowerment.
+        </p>
+      </div>
+    </div>
+
+    <!-- History Narrative -->
+    <div class="py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <span class="text-xs uppercase tracking-[0.22em] text-forest-700 font-bold">Our History</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-coffee-900">
+              From Nebilyer Valley Roots to National Coffee Manufacturing
+            </h2>
+            <p class="text-coffee-700 leading-relaxed">
+              Founded in the historic agricultural corridor of Togoba—just west of Mount Hagen at the entrance to the Nebilyer Valley—<strong>Togoba Kofi Limited</strong> was established with a clear purpose: to retain greater coffee value inside Papua New Guinea while showcasing Western Highlands Arabica on the global stage.
+            </p>
+            <p class="text-coffee-700 leading-relaxed">
+              For decades, smallholder growers across Nebilyer, Tambul, and Hagen Central cultivated exceptional Typica and Bourbon coffee trees, yet often faced limited local processing capacity. Togoba Kofi invested directly in modern wet-milling depots, dry-mill grading lines, and an integrated roasting and packaging plant—transforming raw highland parchment into finished consumer brands like <em>Nambawan Shot</em> and <em>Nebilyer</em>.
+            </p>
+
+            <!-- Timeline Milestones -->
+            <div class="border-l-2 border-gold-500 pl-6 space-y-5 pt-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Phase I &bull; Foundation</span>
+                <p class="text-sm text-coffee-800 font-medium mt-0.5">Establishment of Togoba cherry buying depots and smallholder extension network across Nebilyer Valley.</p>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Phase II &bull; Processing Excellence</span>
+                <p class="text-sm text-coffee-800 font-medium mt-0.5">Commissioning of eco-pulping wet mills, raised solar drying beds, and optical green-bean sorting.</p>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Phase III &bull; Downstream Manufacturing</span>
+                <p class="text-sm text-coffee-800 font-medium mt-0.5">Launch of commercial roasting, grinding, and sachet packaging lines for Nambawan Shot &amp; Nebilyer Reserve.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="grid grid-cols-2 gap-4">
+              <img
+                src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80"
+                onerror="this.src='https://placehold.co/600x750/2C1A12/E5C158?text=Highland+Coffee+Culture'"
+                alt="Artisanal Coffee Pour"
+                class="rounded-2xl h-80 w-full object-cover shadow-lg"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&w=700&q=80"
+                onerror="this.src='https://placehold.co/600x750/132A1E/E5C158?text=Coffee+Roastery'"
+                alt="Coffee Roasting Drum"
+                class="rounded-2xl h-80 w-full object-cover shadow-lg mt-8"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Vision & Mission Cards -->
+        <div class="grid md:grid-cols-2 gap-8 mt-20">
+          <div class="bg-coffee-900 text-white p-10 rounded-2xl border border-gold-500/30 shadow-xl relative overflow-hidden">
+            <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 mb-6">
+              <i data-lucide="compass" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-bold">Our Vision</span>
+            <h3 class="font-serif text-3xl font-bold mt-2 mb-4">
+              The Benchmark for Papua New Guinean Coffee Excellence
+            </h3>
+            <p class="text-coffee-100/85 leading-relaxed">
+              To be recognized across Papua New Guinea and international specialty markets as the premier highland coffee producer—celebrated for uncompromising cup quality, thriving farmer partnerships, and sustainable downstream manufacturing.
+            </p>
+          </div>
+
+          <div class="bg-forest-900 text-white p-10 rounded-2xl border border-gold-500/30 shadow-xl relative overflow-hidden">
+            <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 mb-6">
+              <i data-lucide="target" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-bold">Our Mission</span>
+            <h3 class="font-serif text-3xl font-bold mt-2 mb-4">
+              From Volcanic Soil to Every Cup, Responsibly Crafted
+            </h3>
+            <p class="text-coffee-100/85 leading-relaxed">
+              We partner directly with Western Highlands farming families, invest in clean wet-milling and modern roasting technologies, and deliver authentic, traceable PNG coffee products that enrich livelihoods from Togoba to global tables.
+            </p>
+          </div>
+        </div>
+
+        <!-- Leadership Team -->
+        <div class="mt-24">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs uppercase tracking-[0.25em] text-forest-700 font-bold">Executive Stewardship</span>
+            <h2 class="font-serif text-4xl font-bold text-coffee-900 mt-2">Our Leadership Team</h2>
+            <p class="text-coffee-600 mt-3 text-sm sm:text-base">
+              Combining deep local heritage in the Western Highlands with international agronomy, quality grading, and manufacturing expertise.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Leader 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-coffee-200 shadow-sm hover:shadow-lg transition text-center">
+              <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-coffee-800 to-forest-800 border-2 border-gold-500 flex items-center justify-center text-gold-300 font-serif text-3xl font-bold mb-4">
+                JK
+              </div>
+              <h4 class="font-serif text-2xl font-bold text-coffee-900">Joseph Kagl</h4>
+              <span class="block text-xs uppercase tracking-wider text-gold-600 font-bold mt-1">Managing Director</span>
+              <p class="text-xs text-coffee-600 mt-3 leading-relaxed">
+                Over 20 years in PNG agribusiness and highland community enterprise development across Western Highlands Province.
+              </p>
+            </div>
+
+            <!-- Leader 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-coffee-200 shadow-sm hover:shadow-lg transition text-center">
+              <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-forest-800 to-coffee-800 border-2 border-gold-500 flex items-center justify-center text-gold-300 font-serif text-3xl font-bold mb-4">
+                MW
+              </div>
+              <h4 class="font-serif text-2xl font-bold text-coffee-900">Mary Wamp</h4>
+              <span class="block text-xs uppercase tracking-wider text-gold-600 font-bold mt-1">Head of Farmer Partnerships</span>
+              <p class="text-xs text-coffee-600 mt-3 leading-relaxed">
+                Leads smallholder agronomy extension, women-in-coffee cooperatives, and transparent cherry procurement in Nebilyer.
+              </p>
+            </div>
+
+            <!-- Leader 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-coffee-200 shadow-sm hover:shadow-lg transition text-center">
+              <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-coffee-800 to-forest-800 border-2 border-gold-500 flex items-center justify-center text-gold-300 font-serif text-3xl font-bold mb-4">
+                DN
+              </div>
+              <h4 class="font-serif text-2xl font-bold text-coffee-900">David Nombri</h4>
+              <span class="block text-xs uppercase tracking-wider text-gold-600 font-bold mt-1">Director of Roasting &amp; Plant</span>
+              <p class="text-xs text-coffee-600 mt-3 leading-relaxed">
+                Oversees wet-mill quality control, green bean grading, and commercial roasting &amp; packaging operations at Togoba.
+              </p>
+            </div>
+
+            <!-- Leader 4 -->
+            <div class="bg-white rounded-2xl p-6 border border-coffee-200 shadow-sm hover:shadow-lg transition text-center">
+              <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-forest-800 to-coffee-800 border-2 border-gold-500 flex items-center justify-center text-gold-300 font-serif text-3xl font-bold mb-4">
+                ET
+              </div>
+              <h4 class="font-serif text-2xl font-bold text-coffee-900">Esther Tiki</h4>
+              <span class="block text-xs uppercase tracking-wider text-gold-600 font-bold mt-1">Commercial &amp; Export Manager</span>
+              <p class="text-xs text-coffee-600 mt-3 leading-relaxed">
+                Manages national retail distribution for Nambawan Shot and international green-bean &amp; roasted export contracts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 3: OUR PRODUCTS                                                  -->
+  <!-- ===================================================================== -->
+  <section id="page-products" class="page-section">
+    <div class="bg-coffee-950 text-white py-20 border-b border-gold-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Crafted in Papua New Guinea</span>
+        <h1 class="font-serif text-4xl sm:text-6xl font-bold mt-2">Our Coffee Products</h1>
+        <p class="text-coffee-200 max-w-2xl mt-4 text-lg font-light">
+          From everyday bold instant and roast-and-ground blends to single-origin Nebilyer specialty reserves and export-grade green beans.
+        </p>
+      </div>
+    </div>
+
+    <div class="py-16 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Category Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-10 border-b border-coffee-200">
+          <div class="flex flex-wrap gap-2" id="product-filters">
+            <button onclick="filterProducts('all')" data-filter="all" class="prod-filter-btn active px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-coffee-900 text-gold-300 transition">
+              All Products
+            </button>
+            <button onclick="filterProducts('roasted')" data-filter="roasted" class="prod-filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-coffee-800 border border-coffee-200 hover:border-gold-500 transition">
+              Roasted &amp; Ground
+            </button>
+            <button onclick="filterProducts('instant')" data-filter="instant" class="prod-filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-coffee-800 border border-coffee-200 hover:border-gold-500 transition">
+              Nambawan Shot &amp; Sachets
+            </button>
+            <button onclick="filterProducts('origin')" data-filter="origin" class="prod-filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-coffee-800 border border-coffee-200 hover:border-gold-500 transition">
+              Single Origin &amp; Green Export
+            </button>
+          </div>
+          <span class="text-xs text-coffee-600 font-medium">Available for Retail, Hospitality &amp; Export Containers</span>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8 mt-10" id="products-grid">
+          <!-- Product 1: Nambawan Shot -->
+          <article data-category="instant roasted" class="product-card bg-white rounded-2xl border border-coffee-200 overflow-hidden shadow-md hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <div class="relative h-64 bg-coffee-900">
+                <img
+                  src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80"
+                  onerror="this.src='https://placehold.co/800x500/2C1A12/E5C158?text=Nambawan+Shot'"
+                  alt="Nambawan Shot Coffee"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-gold-500 text-coffee-950 text-xs font-bold uppercase tracking-wider">
+                  Flagship Blend
+                </span>
+                <span class="absolute bottom-4 right-4 px-3 py-1 rounded-lg bg-coffee-950/90 text-gold-300 text-xs font-semibold">
+                  Dark-Medium Roast
+                </span>
+              </div>
+              <div class="p-7 space-y-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <span class="text-xs uppercase tracking-widest text-gold-600 font-bold">Bold Energy &bull; Rich Aroma</span>
+                    <h3 class="font-serif text-3xl font-bold text-coffee-900 mt-0.5">Nambawan Shot</h3>
+                  </div>
+                </div>
+                <p class="text-sm text-coffee-700 leading-relaxed">
+                  Papua New Guinea’s signature bold coffee experience. Crafted from high-grown Western Highlands Arabica roasted to bring out deep chocolate intensity, low bitterness, and an invigorating aroma.
+                </p>
+                <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+                  <div class="p-3 rounded-xl bg-cream border border-coffee-200/70">
+                    <span class="block text-coffee-500">Tasting Notes</span>
+                    <span class="font-bold text-coffee-900">Dark Cocoa, Toasted Nut, Molasses</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-cream border border-coffee-200/70">
+                    <span class="block text-coffee-500">Pack Formats</span>
+                    <span class="font-bold text-coffee-900">12g Sachets, 250g &amp; 1kg Bags</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-7 pb-7 flex items-center justify-between gap-3">
+              <button onclick="openProductDetail('nambawan')" class="px-4 py-2.5 rounded-lg border border-coffee-300 text-coffee-900 hover:bg-cream font-semibold text-xs uppercase tracking-wider transition">
+                Full Specs
+              </button>
+              <button onclick="openTradeModal('Nambawan Shot Quote Request')" class="flex-1 py-2.5 px-4 rounded-lg bg-coffee-900 hover:bg-forest-800 text-gold-300 font-bold text-xs uppercase tracking-wider transition">
+                Request Wholesale Quote
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 2: Nebilyer Single Origin Reserve -->
+          <article data-category="roasted origin" class="product-card bg-white rounded-2xl border border-coffee-200 overflow-hidden shadow-md hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <div class="relative h-64 bg-forest-900">
+                <img
+                  src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+                  onerror="this.src='https://placehold.co/800x500/132A1E/E5C158?text=Nebilyer+Reserve'"
+                  alt="Nebilyer Estate Reserve"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-forest-800 text-gold-300 border border-gold-400/40 text-xs font-bold uppercase tracking-wider">
+                  Single-Origin Specialty
+                </span>
+                <span class="absolute bottom-4 right-4 px-3 py-1 rounded-lg bg-forest-950/90 text-gold-300 text-xs font-semibold">
+                  Medium Roast
+                </span>
+              </div>
+              <div class="p-7 space-y-4">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-forest-700 font-bold">Nebilyer Valley &bull; 1,800m–1,950m</span>
+                  <h3 class="font-serif text-3xl font-bold text-coffee-900 mt-0.5">Nebilyer Estate Reserve</h3>
+                </div>
+                <p class="text-sm text-coffee-700 leading-relaxed">
+                  Our flagship single-origin microlot grown on volcanic slopes above the Nebilyer River. Fully washed and patio sun-dried for sparkling clarity, floral aromatics, and velvety sweetness.
+                </p>
+                <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+                  <div class="p-3 rounded-xl bg-cream border border-coffee-200/70">
+                    <span class="block text-coffee-500">Tasting Notes</span>
+                    <span class="font-bold text-coffee-900">Wildflower Honey, Plum, Caramel</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-cream border border-coffee-200/70">
+                    <span class="block text-coffee-500">Pack Formats</span>
+                    <span class="font-bold text-coffee-900">250g Valve Pouch, 500g, 1kg</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-7 pb-7 flex items-center justify-between gap-3">
+              <button onclick="openProductDetail('nebilyer')" class="px-4 py-2.5 rounded-lg border border-coffee-300 text-coffee-900 hover:bg-cream font-semibold text-xs uppercase tracking-wider transition">
+                Full Specs
+              </button>
+              <button onclick="openTradeModal('Nebilyer Estate Reserve Quote')" class="flex-1 py-2.5 px-4 rounded-lg bg-forest-800 hover:bg-coffee-900 text-gold-300 font-bold text-xs uppercase tracking-wider transition">
+                Request Wholesale Quote
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 3: Togoba Gold Espresso Roast -->
+          <article data-category="roasted" class="product-card bg-white rounded-2xl border border-coffee-200 overflow-hidden shadow-md hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <div class="relative h-64 bg-coffee-800">
+                <img
+                  src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=900&q=80"
+                  onerror="this.src='https://placehold.co/800x500/3E261B/E5C158?text=Togoba+Gold+Roast'"
+                  alt="Togoba Gold Espresso Roast"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-gold-500 text-coffee-950 text-xs font-bold uppercase tracking-wider">
+                  Café &amp; Hospitality
+                </span>
+                <span class="absolute bottom-4 right-4 px-3 py-1 rounded-lg bg-coffee-950/90 text-gold-300 text-xs font-semibold">
+                  Medium-Dark Roast
+                </span>
+              </div>
+              <div class="p-7 space-y-4">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-gold-600 font-bold">Barista Blend &bull; Whole Bean</span>
+                  <h3 class="font-serif text-3xl font-bold text-coffee-900 mt-0.5">Togoba Gold Crest</h3>
+                </div>
+                <p class="text-sm text-coffee-700 leading-relaxed">
+                  Formulated specifically for espresso machines, hotels, and corporate offices across Port Moresby, Lae, and Mount Hagen. Produces a thick golden crema that cuts cleanly through steamed milk.
+                </p>
+                <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+                  <div class="p-3 rounded-xl bg-cream border border-coffee-200/70">
+                    <span class="block text-coffee-500">Tasting Notes</span>
+                    <span class="font-bold text-coffee-900">Roasted Almond, Milk Chocolate, Fig</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-cream border border-coffee-200/70">
+                    <span class="block text-coffee-500">Pack Formats</span>
+                    <span class="font-bold text-coffee-900">1kg &amp; 5kg Foodservice Bags</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-7 pb-7 flex items-center justify-between gap-3">
+              <button onclick="openProductDetail('goldcrest')" class="px-4 py-2.5 rounded-lg border border-coffee-300 text-coffee-900 hover:bg-cream font-semibold text-xs uppercase tracking-wider transition">
+                Full Specs
+              </button>
+              <button onclick="openTradeModal('Togoba Gold Crest Foodservice Quote')" class="flex-1 py-2.5 px-4 rounded-lg bg-coffee-900 hover:bg-forest-800 text-gold-300 font-bold text-xs uppercase tracking-wider transition">
+                Request Wholesale Quote
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 4: PNG Highland Green Beans (Export Grade) -->
+          <article data-category="origin" class="product-card bg-white rounded-2xl border border-coffee-200 overflow-hidden shadow-md hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <div class="relative h-64 bg-forest-950">
+                <img
+                  src="https://images.unsplash.com/photo-1610632380989-680fe40816c6?auto=format&fit=crop&w=900&q=80"
+                  onerror="this.src='https://placehold.co/800x500/1B3B2B/E5C158?text=PNG+Export+Green+Beans'"
+                  alt="PNG Export Green Coffee Beans"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-forest-800 text-gold-300 border border-gold-400/40 text-xs font-bold uppercase tracking-wider">
+                  Export Grade Green Bean
+                </span>
+                <span class="absolute bottom-4 right-4 px-3 py-1 rounded-lg bg-forest-950/90 text-gold-300 text-xs font-semibold">
+                  PNG AX / PSC / Y1
+                </span>
+              </div>
+              <div class="p-7 space-y-4">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-forest-700 font-bold">International Roaster Supply</span>
+                  <h3 class="font-serif text-3xl font-bold text-coffee-900 mt-0.5">Western Highlands Green Arabica</h3>
+                </div>
+                <p class="text-sm text-coffee-700 leading-relaxed">
+                  Strictly High Grown (SHG) washed PNG green coffee sorted to 17/18 screen size, stabilized to 10.5%–11.5% moisture, and packed in GrainPro-lined 60kg jute bags for global specialty roasters.
+                </p>
+                <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+                  <div class="p-3 rounded-xl bg-cream border border-coffee-200/70">
+                    <span class="block text-coffee-500">Grades Available</span>
+                    <span class="font-bold text-coffee-900">Nebilyer AA, AX, PSC, Y1</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-cream border border-coffee-200/70">
+                    <span class="block text-coffee-500">Export Packaging</span>
+                    <span class="font-bold text-coffee-900">60kg Jute + Hermetic Liner</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-7 pb-7 flex items-center justify-between gap-3">
+              <button onclick="openProductDetail('greenbeans')" class="px-4 py-2.5 rounded-lg border border-coffee-300 text-coffee-900 hover:bg-cream font-semibold text-xs uppercase tracking-wider transition">
+                Full Specs
+              </button>
+              <button onclick="openTradeModal('Export Green Bean Sample & Contract')" class="flex-1 py-2.5 px-4 rounded-lg bg-forest-800 hover:bg-coffee-900 text-gold-300 font-bold text-xs uppercase tracking-wider transition">
+                Request Green Samples
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 4: COFFEE OPERATIONS                                             -->
+  <!-- ===================================================================== -->
+  <section id="page-operations" class="page-section">
+    <div class="bg-forest-950 text-white py-20 border-b border-gold-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Seed to Cup Integration</span>
+        <h1 class="font-serif text-4xl sm:text-6xl font-bold mt-2">Coffee Operations</h1>
+        <p class="text-coffee-200 max-w-2xl mt-4 text-lg font-light">
+          Vertical quality assurance across highland cultivation, eco-wet milling, precision grading, and modern commercial roasting at Togoba.
+        </p>
+      </div>
+    </div>
+
+    <div class="py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Interactive 4-Stage Value Chain Selector -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs uppercase tracking-[0.25em] text-forest-700 font-bold">Interactive Value Chain</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-coffee-900 mt-2">
+            Four Pillars of Quality Control
+          </h2>
+          <p class="text-coffee-600 text-sm mt-2">Select a stage below to inspect our operational standards and equipment.</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10" id="ops-tabs">
+          <button onclick="selectOpsStage(0)" data-ops="0" class="ops-tab-btn active p-4 sm:p-5 rounded-2xl bg-coffee-900 text-white border-2 border-gold-500 text-left transition shadow-md">
+            <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">Stage 01</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold mt-1">Highland Farming</h3>
+          </button>
+          <button onclick="selectOpsStage(1)" data-ops="1" class="ops-tab-btn p-4 sm:p-5 rounded-2xl bg-white text-coffee-900 border-2 border-coffee-200 hover:border-gold-400 text-left transition">
+            <span class="text-xs uppercase tracking-widest text-forest-700 font-bold">Stage 02</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold mt-1">Wet Mill Processing</h3>
+          </button>
+          <button onclick="selectOpsStage(2)" data-ops="2" class="ops-tab-btn p-4 sm:p-5 rounded-2xl bg-white text-coffee-900 border-2 border-coffee-200 hover:border-gold-400 text-left transition">
+            <span class="text-xs uppercase tracking-widest text-forest-700 font-bold">Stage 03</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold mt-1">Drying &amp; Hulling</h3>
+          </button>
+          <button onclick="selectOpsStage(3)" data-ops="3" class="ops-tab-btn p-4 sm:p-5 rounded-2xl bg-white text-coffee-900 border-2 border-coffee-200 hover:border-gold-400 text-left transition">
+            <span class="text-xs uppercase tracking-widest text-forest-700 font-bold">Stage 04</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold mt-1">Roasting &amp; Packing</h3>
+          </button>
+        </div>
+
+        <!-- Stage Detail Display Panel -->
+        <div id="ops-stage-panel" class="bg-white rounded-3xl border border-coffee-200 shadow-xl overflow-hidden grid lg:grid-cols-12">
+          <!-- Populated dynamically via JS on load & click -->
+        </div>
+
+        <!-- Quality Lab & Traceability Strip -->
+        <div class="mt-16 grid md:grid-cols-3 gap-8">
+          <div class="bg-forest-900 text-white p-8 rounded-2xl border border-gold-500/25">
+            <i data-lucide="flask-conical" class="w-8 h-8 text-gold-400 mb-4"></i>
+            <h4 class="font-serif text-2xl font-bold">Q-Grader Cupping Lab</h4>
+            <p class="text-sm text-coffee-100/85 mt-2 leading-relaxed">
+              Every parchment intake and roasted batch is sample-roasted and cupped at our Togoba sensory laboratory to verify moisture, density, and flavor clarity.
+            </p>
+          </div>
+          <div class="bg-coffee-900 text-white p-8 rounded-2xl border border-gold-500/25">
+            <i data-lucide="qr-code" class="w-8 h-8 text-gold-400 mb-4"></i>
+            <h4 class="font-serif text-2xl font-bold">Lot-Level Traceability</h4>
+            <p class="text-sm text-coffee-100/85 mt-2 leading-relaxed">
+              Digital weighbridge receipts link every cherry delivery back to its Nebilyer sub-valley cooperative, elevation zone, and harvest date.
+            </p>
+          </div>
+          <div class="bg-forest-900 text-white p-8 rounded-2xl border border-gold-500/25">
+            <i data-lucide="shield-check" class="w-8 h-8 text-gold-400 mb-4"></i>
+            <h4 class="font-serif text-2xl font-bold">Food-Safe Manufacturing</h4>
+            <p class="text-sm text-coffee-100/85 mt-2 leading-relaxed">
+              Automated colour-sorting, metal detection, and nitrogen-flushed barrier packaging preserve peak freshness for months.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 5: FARMERS                                                       -->
+  <!-- ===================================================================== -->
+  <section id="page-farmers" class="page-section">
+    <div class="bg-coffee-950 text-white py-20 border-b border-gold-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Our Backbone &amp; Partners</span>
+        <h1 class="font-serif text-4xl sm:text-6xl font-bold mt-2">Farmer Partnerships</h1>
+        <p class="text-coffee-200 max-w-2xl mt-4 text-lg font-light">
+          Over 4,200 smallholder coffee families across the Nebilyer Valley and Western Highlands form the living heart of Togoba Kofi Limited.
+        </p>
+      </div>
+    </div>
+
+    <div class="py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Farmer Spotlight Hero Card -->
+        <div class="bg-white rounded-3xl border border-coffee-200 shadow-xl overflow-hidden grid lg:grid-cols-12 mb-20">
+          <div class="lg:col-span-5 relative min-h-[340px]">
+            <img
+              src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x900/1B3B2B/E5C158?text=Nebilyer+Coffee+Growers'"
+              alt="Highland Coffee Harvest Basket"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center space-y-6">
+            <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-forest-700 font-bold">
+              <i data-lucide="heart-handshake" class="w-4 h-4 text-gold-600"></i>
+              <span>Grower Voices &bull; Lower Nebilyer Cooperative</span>
+            </div>
+            <blockquote class="font-serif italic text-2xl sm:text-3xl text-coffee-900 leading-snug">
+              “Before Togoba Kofi opened their cherry depot near our village, transport to town took half our earnings. Today we receive fair cash payment on the spot, plus pruning tools and healthy seedlings for our children’s future.”
+            </blockquote>
+            <div>
+              <div class="font-bold text-coffee-900">Peter &amp; Grace Koi</div>
+              <div class="text-xs text-coffee-600">Smallholder Coffee Growers (1,780m MASL) &bull; Nebilyer District</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Support Pillars -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs uppercase tracking-[0.25em] text-forest-700 font-bold">Smallholder Extension Program</span>
+          <h2 class="font-serif text-4xl font-bold text-coffee-900 mt-2">How We Support Our Growers</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-7 rounded-2xl border border-coffee-200 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-forest-100 text-forest-800 flex items-center justify-center">
+              <i data-lucide="trees" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-coffee-900">Seedling Nurseries</h3>
+            <p class="text-sm text-coffee-700 leading-relaxed">
+              Over 150,000 disease-resistant Arabica and shade-tree seedlings distributed annually to rejuvenate aging highland coffee blocks.
+            </p>
+          </div>
+
+          <div class="bg-white p-7 rounded-2xl border border-coffee-200 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center">
+              <i data-lucide="coins" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-coffee-900">Fair Farm-Gate Pricing</h3>
+            <p class="text-sm text-coffee-700 leading-relaxed">
+              Transparent daily cherry pricing displayed at all buying points, with quality premiums paid for ripe, hand-sorted red cherry.
+            </p>
+          </div>
+
+          <div class="bg-white p-7 rounded-2xl border border-coffee-200 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-forest-100 text-forest-800 flex items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-coffee-900">Agronomy Field Schools</h3>
+            <p class="text-sm text-coffee-700 leading-relaxed">
+              Hands-on workshops covering organic composting, selective pruning, coffee berry borer management, and selective picking.
+            </p>
+          </div>
+
+          <div class="bg-white p-7 rounded-2xl border border-coffee-200 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center">
+              <i data-lucide="truck" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-coffee-900">Village Buying Depots</h3>
+            <p class="text-sm text-coffee-700 leading-relaxed">
+              Mobile buying trucks and rural collection hubs eliminate costly freight burdens for remote mountain communities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 6: NEWS & UPDATES                                                -->
+  <!-- ===================================================================== -->
+  <section id="page-news" class="page-section">
+    <div class="bg-coffee-950 text-white py-20 border-b border-gold-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Company Milestones &amp; Plant Growth</span>
+        <h1 class="font-serif text-4xl sm:text-6xl font-bold mt-2">News &amp; Updates</h1>
+        <p class="text-coffee-200 max-w-2xl mt-4 text-lg font-light">
+          Latest developments from our Togoba roasting and manufacturing facility, harvest reports, and market expansion across Papua New Guinea.
+        </p>
+      </div>
+    </div>
+
+    <div class="py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- News Card 1 -->
+          <article class="bg-white rounded-2xl border border-coffee-200 overflow-hidden shadow-md flex flex-col justify-between">
+            <div>
+              <div class="relative h-52">
+                <img
+                  src="https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.src='https://placehold.co/800x500/2C1A12/E5C158?text=Plant+Expansion'"
+                  alt="New Roasting Line Commissioning"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-coffee-950/90 text-gold-300 text-xs font-semibold">
+                  Plant Development
+                </span>
+              </div>
+              <div class="p-6 space-y-3">
+                <span class="text-xs text-coffee-500 font-medium">November 2026 &bull; Togoba Facility</span>
+                <h3 class="font-serif text-2xl font-bold text-coffee-900 leading-snug">
+                  Togoba Kofi Commissions High-Capacity Roaster &amp; Sachet Packaging Line
+                </h3>
+                <p class="text-sm text-coffee-700 leading-relaxed">
+                  Our Phase III manufacturing expansion triples daily roasting and nitrogen-flushed sachet output to meet rising national demand for Nambawan Shot.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button onclick="openNewsModal(0)" class="text-forest-800 hover:text-gold-600 font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1.5">
+                <span>Read Full Announcement</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- News Card 2 -->
+          <article class="bg-white rounded-2xl border border-coffee-200 overflow-hidden shadow-md flex flex-col justify-between">
+            <div>
+              <div class="relative h-52">
+                <img
+                  src="https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.src='https://placehold.co/800x500/132A1E/E5C158?text=Nebilyer+Harvest'"
+                  alt="Nebilyer Harvest Report"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-900/90 text-gold-300 text-xs font-semibold">
+                  Harvest &amp; Quality
+                </span>
+              </div>
+              <div class="p-6 space-y-3">
+                <span class="text-xs text-coffee-500 font-medium">September 2026 &bull; Nebilyer Valley</span>
+                <h3 class="font-serif text-2xl font-bold text-coffee-900 leading-snug">
+                  2026 Nebilyer Reserve Harvest Achieves Record 87.25 Cupping Score
+                </h3>
+                <p class="text-sm text-coffee-700 leading-relaxed">
+                  Ideal highland rainfall and selective cherry picking across upper Nebilyer partner farms yield our highest-scoring specialty microlots to date.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button onclick="openNewsModal(1)" class="text-forest-800 hover:text-gold-600 font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1.5">
+                <span>Read Full Report</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- News Card 3 -->
+          <article class="bg-white rounded-2xl border border-coffee-200 overflow-hidden shadow-md flex flex-col justify-between">
+            <div>
+              <div class="relative h-52">
+                <img
+                  src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.src='https://placehold.co/800x500/2C1A12/E5C158?text=Eco+Wet+Mill'"
+                  alt="Eco Wet Mill Water Recycling"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold-500 text-coffee-950 text-xs font-semibold">
+                  Infrastructure
+                </span>
+              </div>
+              <div class="p-6 space-y-3">
+                <span class="text-xs text-coffee-500 font-medium">July 2026 &bull; Western Highlands</span>
+                <h3 class="font-serif text-2xl font-bold text-coffee-900 leading-snug">
+                  Closed-Loop Water Filtration Installed at Togoba Central Wet Mill
+                </h3>
+                <p class="text-sm text-coffee-700 leading-relaxed">
+                  New eco-pulping technology reduces freshwater consumption by 75% while protecting the Nebilyer river watershed.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button onclick="openNewsModal(2)" class="text-forest-800 hover:text-gold-600 font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1.5">
+                <span>Read Full Update</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 7: SUSTAINABILITY                                                -->
+  <!-- ===================================================================== -->
+  <section id="page-sustainability" class="page-section">
+    <div class="bg-forest-950 text-white py-20 border-b border-gold-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">People &amp; Planet Stewardship</span>
+        <h1 class="font-serif text-4xl sm:text-6xl font-bold mt-2">Sustainability</h1>
+        <p class="text-coffee-200 max-w-2xl mt-4 text-lg font-light">
+          Protecting Papua New Guinea’s highland biodiversity and investing in resilient rural livelihoods for generations to come.
+        </p>
+      </div>
+    </div>
+
+    <div class="py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- Two-Column Environmental vs Community Commitments -->
+        <div class="grid lg:grid-cols-2 gap-10">
+          <!-- Environmental Stewardship -->
+          <div class="bg-white rounded-3xl p-8 sm:p-10 border border-coffee-200 shadow-lg space-y-6">
+            <div class="flex items-center gap-3">
+              <div class="p-3 rounded-xl bg-forest-900 text-gold-400">
+                <i data-lucide="leaf" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-widest text-forest-700 font-bold">Environmental Pillar</span>
+                <h2 class="font-serif text-3xl font-bold text-coffee-900">Highland Ecology &amp; Clean Water</h2>
+              </div>
+            </div>
+            <p class="text-coffee-700 text-sm leading-relaxed">
+              Our coffee grows within a living forest canopy. We actively prevent deforestation and safeguard mountain waterways through strict environmental protocols:
+            </p>
+            <ul class="space-y-4 text-sm text-coffee-800">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-forest-700 shrink-0 mt-0.5"></i>
+                <span><strong>100% Shade-Grown Agroforestry:</strong> Native nitrogen-fixing shade trees preserve bird habitats and prevent hillside soil erosion.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-forest-700 shrink-0 mt-0.5"></i>
+                <span><strong>Eco-Pulping &amp; Bio-Filters:</strong> Wet-mill wastewater passes through vetiver grass bio-filtration lagoons before returning cleanly to the watershed.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-forest-700 shrink-0 mt-0.5"></i>
+                <span><strong>Zero-Waste Coffee Cascara Compost:</strong> Cherry pulp and parchment husks are composted into organic fertilizer returned free to partner farmers.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Community Commitment -->
+          <div class="bg-white rounded-3xl p-8 sm:p-10 border border-coffee-200 shadow-lg space-y-6">
+            <div class="flex items-center gap-3">
+              <div class="p-3 rounded-xl bg-coffee-900 text-gold-400">
+                <i data-lucide="users" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-widest text-gold-600 font-bold">Community Pillar</span>
+                <h2 class="font-serif text-3xl font-bold text-coffee-900">Thriving Nebilyer Communities</h2>
+              </div>
+            </div>
+            <p class="text-coffee-700 text-sm leading-relaxed">
+              A sustainable coffee business is only as strong as the families behind it. Togoba Kofi reinvests a dedicated portion of every export and retail sale into local social infrastructure:
+            </p>
+            <ul class="space-y-4 text-sm text-coffee-800">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-600 shrink-0 mt-0.5"></i>
+                <span><strong>Women in Coffee Leadership:</strong> Dedicated financial literacy training and direct bank-account registration for female coffee growers.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-600 shrink-0 mt-0.5"></i>
+                <span><strong>Clean Village Water Supply:</strong> Funding rainwater catchment tanks and spring-box protections for rural elementary schools in Nebilyer.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-600 shrink-0 mt-0.5"></i>
+                <span><strong>Youth Technical Apprenticeships:</strong> Training local young Papua New Guineans in roasting engineering, lab cupping, and agronomy.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- COHESIVE CORPORATE FOOTER                                             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-coffee-950 text-coffee-200 border-t border-gold-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-forest-900 border border-gold-500/50 flex items-center justify-center">
+              <i data-lucide="coffee" class="w-5 h-5 text-gold-400"></i>
+            </div>
+            <div>
+              <span class="block font-serif text-2xl font-bold text-white leading-none">TOGOBA KOFI</span>
+              <span class="block text-[10px] uppercase tracking-[0.25em] text-gold-400 font-semibold mt-1">Limited &bull; PNG</span>
+            </div>
+          </div>
+          <p class="text-sm text-coffee-200/80 leading-relaxed">
+            Cultivating, processing, and roasting Papua New Guinea’s finest highland Arabica coffee from the heart of Togoba and the Nebilyer Valley.
+          </p>
+          <div class="pt-1">
+            <button onclick="openTradeModal('General Corporate & Trade Inquiry')" class="px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-coffee-950 font-bold text-xs uppercase tracking-wider transition">
+              Contact Trade Desk
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-serif text-lg font-bold text-white">Company</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-gold-300 transition">Home</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-gold-300 transition">About Us</button></li>
+            <li><button onclick="navigateTo('operations')" class="hover:text-gold-300 transition">Coffee Operations</button></li>
+            <li><button onclick="navigateTo('farmers')" class="hover:text-gold-300 transition">Farmers</button></li>
+          </ul>
+        </div>
+
+        <!-- Products & Impact Links -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-serif text-lg font-bold text-white">Products &amp; Impact</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('products')" class="hover:text-gold-300 transition">Nambawan Shot</button></li>
+            <li><button onclick="navigateTo('products')" class="hover:text-gold-300 transition">Nebilyer Estate Reserve</button></li>
+            <li><button onclick="navigateTo('news')" class="hover:text-gold-300 transition">News &amp; Plant Updates</button></li>
+            <li><button onclick="navigateTo('sustainability')" class="hover:text-gold-300 transition">Sustainability Charter</button></li>
+          </ul>
+        </div>
+
+        <!-- Head Office & Newsletter -->
+        <div class="lg:col-span-3 space-y-4">
+          <h4 class="font-serif text-lg font-bold text-white">Head Office &amp; Roastery</h4>
+          <div class="space-y-2 text-xs text-coffee-200/85">
+            <p class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+              <span>Togoba Mill &amp; Roasting Complex, Highlands Highway, Nebilyer / Mount Hagen, Western Highlands Province, PNG</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>trade@togobakofi.com.pg</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>+675 542 1890</span>
+            </p>
+          </div>
+
+          <!-- Newsletter Signup -->
+          <form onsubmit="handleNewsletterSubmit(event)" class="pt-2">
+            <label class="block text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Harvest &amp; Market Updates</label>
+            <div class="flex gap-2">
+              <input
+                type="email"
+                id="newsletter-email"
+                required
+                placeholder="Your email address"
+                class="w-full px-3 py-2 rounded-lg bg-coffee-900 border border-coffee-700 text-xs text-white placeholder-coffee-500 focus:outline-none focus:border-gold-500"
+              />
+              <button type="submit" class="px-3.5 py-2 rounded-lg bg-forest-800 hover:bg-forest-700 text-gold-300 border border-gold-500/30 text-xs font-bold">
+                Join
+              </button>
+            </div>
+            <p id="newsletter-feedback" class="text-[11px] text-gold-300 mt-1.5 hidden"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="gold-hairline my-10"></div>
+
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-coffee-400">
+        <p>&copy; 2026 Togoba Kofi Limited. All Rights Reserved. Proudly Papua New Guinean.</p>
+        <div class="flex items-center gap-6">
+          <span>Western Highlands Province</span>
+          <span>&bull;</span>
+          <span>100% PNG Arabica</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: WHOLESALE / TRADE INQUIRY MODAL                              -->
+  <!-- ===================================================================== -->
+  <div id="trade-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-coffee-950/80 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-gold-500/40 shadow-2xl overflow-hidden animate-[fadeSlideUp_0.25s_ease-out]">
+      <div class="bg-coffee-900 px-6 py-5 flex justify-between items-center border-b border-gold-500/20">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Togoba Kofi Commercial Desk</span>
+          <h3 id="trade-modal-title" class="font-serif text-2xl font-bold text-white">Wholesale &amp; Trade Inquiry</h3>
+        </div>
+        <button onclick="closeTradeModal()" class="text-coffee-200 hover:text-gold-400 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="trade-form" onsubmit="submitTradeForm(event)" class="p-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-coffee-800 uppercase tracking-wider mb-1">Full Name *</label>
+            <input type="text" required placeholder="e.g. Samuel Kila" class="w-full px-3.5 py-2.5 rounded-lg border border-coffee-200 text-sm focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-coffee-800 uppercase tracking-wider mb-1">Company / Organization *</label>
+            <input type="text" required placeholder="Company Name" class="w-full px-3.5 py-2.5 rounded-lg border border-coffee-200 text-sm focus:outline-none focus:border-gold-500" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-coffee-800 uppercase tracking-wider mb-1">Email Address *</label>
+            <input type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-lg border border-coffee-200 text-sm focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-coffee-800 uppercase tracking-wider mb-1">Product Line</label>
+            <select id="trade-product-select" class="w-full px-3.5 py-2.5 rounded-lg border border-coffee-200 text-sm bg-white focus:outline-none focus:border-gold-500">
+              <option>Nambawan Shot (Retail / Cartons)</option>
+              <option>Nebilyer Estate Reserve</option>
+              <option>Togoba Gold Crest (Hospitality)</option>
+              <option>Western Highlands Green Beans (Export)</option>
+              <option>Custom Private Label / Roasting</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-coffee-800 uppercase tracking-wider mb-1">Estimated Volume &amp; Destination</label>
+          <textarea rows="3" required placeholder="Specify approximate monthly cartons, kilograms, or container requirements and delivery location (e.g. Port Moresby, Lae, Sydney, Tokyo)..." class="w-full px-3.5 py-2.5 rounded-lg border border-coffee-200 text-sm focus:outline-none focus:border-gold-500"></textarea>
+        </div>
+
+        <div id="trade-success-banner" class="hidden p-4 rounded-xl bg-forest-100 border border-forest-600/30 text-forest-900 text-xs font-medium">
+          Thank you! Your inquiry has been logged with the Togoba Kofi Commercial Team in Mount Hagen. Our export &amp; distribution desk will respond within 1 business day.
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeTradeModal()" class="px-4 py-2.5 rounded-lg border border-coffee-200 text-coffee-700 text-xs font-bold uppercase tracking-wider">
+            Close
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-coffee-950 text-xs font-bold uppercase tracking-wider shadow">
+            Submit Inquiry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PRODUCT SPECIFICATIONS & NEWS READER MODAL                   -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-coffee-950/80 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full border border-gold-500/40 shadow-2xl overflow-hidden">
+      <div class="bg-forest-900 px-6 py-5 flex justify-between items-center border-b border-gold-500/20">
+        <div>
+          <span id="detail-modal-badge" class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Technical Sheet</span>
+          <h3 id="detail-modal-title" class="font-serif text-2xl font-bold text-white">Details</h3>
+        </div>
+        <button onclick="closeDetailModal()" class="text-coffee-200 hover:text-gold-400 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="detail-modal-body" class="p-6 space-y-4 text-sm text-coffee-800 leading-relaxed">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-6 pb-6 flex justify-end gap-3">
+        <button onclick="closeDetailModal()" class="px-5 py-2.5 rounded-lg bg-coffee-900 text-gold-300 text-xs font-bold uppercase tracking-wider">
+          Close Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // Initialize Lucide icons on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      updateNavHighlight('home');
+      selectOpsStage(0);
+    });
+
+    // 1. Single-Page Navigation Logic
+    function navigateTo(pageId) {
+      // Hide all sections
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      // Show selected section
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      updateNavHighlight(pageId);
+
+      // Close mobile drawer if open
+      const drawer = document.getElementById('mobile-drawer');
+      if (!drawer.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function updateNavHighlight(activePage) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === activePage) {
+          btn.classList.add('nav-link-active');
+        } else {
+          btn.classList.remove('nav-link-active');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.nav === activePage) {
+          btn.classList.add('bg-coffee-800', 'text-gold-300');
+        } else {
+          btn.classList.remove('bg-coffee-800', 'text-gold-300');
+        }
+      });
+    }
+
+    // 2. Mobile Drawer Toggle
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      drawer.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    }
+
+    // 3. Product Category Filtering
+    function filterProducts(category) {
+      document.querySelectorAll('.prod-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove('bg-white', 'text-coffee-800', 'border', 'border-coffee-200');
+          btn.classList.add('bg-coffee-900', 'text-gold-300');
+        } else {
+          btn.classList.add('bg-white', 'text-coffee-800', 'border', 'border-coffee-200');
+          btn.classList.remove('bg-coffee-900', 'text-gold-300');
+        }
+      });
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        const cats = card.dataset.category.split(' ');
+        if (category === 'all' || cats.includes(category)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 4. Interactive Coffee Operations Value Chain
+    const opsStagesData = [
+      {
+        stage: 'Stage 01 • Highland Cultivation',
+        title: 'Volcanic Soil & Shade-Grown Arabica',
+        image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Cultivated between 1,600m and 1,950m above sea level across the Nebilyer Valley and Togoba ridges. Cool mountain nights slow cherry maturation, concentrating natural sugars and complex aromatics.',
+        specs: [
+          ['Primary Varietals', 'Typica, Bourbon, Arusha, Blue Mountain'],
+          ['Harvest Method', '100% Selective Hand-Picking of Ripe Red Cherries'],
+          ['Shade Canopy', 'Native Casuarina & Albizia Agroforestry']
+        ]
+      },
+      {
+        stage: 'Stage 02 • Wet Mill Processing',
+        title: 'Mountain Spring Eco-Pulping & Fermentation',
+        image: 'https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Delivered within hours of harvest to our central wet mill, cherries undergo density flotation sorting, eco-pulping, and 24–36 hours of controlled highland fermentation in pristine mountain spring water.',
+        specs: [
+          ['Water Efficiency', '75% Closed-Loop Recirculation & Bio-Filtration'],
+          ['Fermentation Control', 'pH & Temperature Monitored Every 4 Hours'],
+          ['Washing Channels', 'Multi-Stage Density Grading Channels']
+        ]
+      },
+      {
+        stage: 'Stage 03 • Drying & Dry Mill Hulling',
+        title: 'Raised Sun-Drying Beds & Optical Grading',
+        image: 'https://images.unsplash.com/photo-1610632380989-680fe40816c6?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Washed parchment is turned regularly on elevated drying tables until stabilized at 11% moisture, rested in conditioning silos, then hulled, gravity-sorted, and optically colour-graded.',
+        specs: [
+          ['Target Moisture', '10.5% – 11.5% (Digital Moisture Verified)'],
+          ['Screen Grading', 'Screen 17/18 (AA / AX) & Specialty Microlots'],
+          ['Defect Removal', 'Densimetric Table + Optical Colour Sorter']
+        ]
+      },
+      {
+        stage: 'Stage 04 • Roasting & Packaging Manufacturing',
+        title: 'Precision Thermal Profiling & Barrier Packing',
+        image: 'https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&w=1000&q=80',
+        summary: 'At our Togoba manufacturing complex, computer-profiled drum roasters craft custom roast curves for Nambawan Shot and Nebilyer Reserve, immediately sealed in one-way valve bags and single-serve sachets.',
+        specs: [
+          ['Roast Consistency', 'Automated Bean-Temp Curve Logging'],
+          ['Freshness Protection', 'Nitrogen-Flushed High-Barrier Laminates'],
+          ['Product Lines', 'Whole Bean, Ground, & Single-Serve Sachets']
+        ]
+      }
+    ];
+
+    function selectOpsStage(index) {
+      document.querySelectorAll('.ops-tab-btn').forEach(btn => {
+        if (Number(btn.dataset.ops) === index) {
+          btn.classList.remove('bg-white', 'text-coffee-900', 'border-coffee-200');
+          btn.classList.add('bg-coffee-900', 'text-white', 'border-gold-500');
+        } else {
+          btn.classList.add('bg-white', 'text-coffee-900', 'border-coffee-200');
+          btn.classList.remove('bg-coffee-900', 'text-white', 'border-gold-500');
+        }
+      });
+
+      const data = opsStagesData[index];
+      const panel = document.getElementById('ops-stage-panel');
+      panel.innerHTML = `
+        <div class="lg:col-span-5 relative min-h-[280px]">
+          <img
+            src="${data.image}"
+            onerror="this.src='https://placehold.co/900x700/1E110B/E5C158?text=Togoba+Kofi+Operations'"
+            alt="${data.title}"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="lg:col-span-7 p-8 sm:p-10 space-y-5 flex flex-col justify-center">
+          <span class="text-xs uppercase tracking-[0.22em] text-gold-600 font-bold">${data.stage}</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-900">${data.title}</h3>
+          <p class="text-coffee-700 leading-relaxed text-sm sm:text-base">${data.summary}</p>
+          <div class="grid sm:grid-cols-3 gap-3 pt-2">
+            ${data.specs.map(([label, val]) => `
+              <div class="p-3.5 rounded-xl bg-cream border border-coffee-200">
+                <span class="block text-[11px] uppercase tracking-wider text-forest-700 font-bold">${label}</span>
+                <span class="block text-xs font-semibold text-coffee-900 mt-1">${val}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. Product Specs & News Reader Modal Data
+    const productSpecs = {
+      nambawan: {
+        badge: 'Flagship PNG Roast & Sachet Line',
+        title: 'Nambawan Shot — Technical Specifications',
+        html: `
+          <p><strong>Overview:</strong> Engineered for strength, rich crema, and smooth chocolate sweetness, Nambawan Shot is Togoba Kofi’s bestselling domestic and regional coffee brand.</p>
+          <ul class="space-y-2 bg-cream p-4 rounded-xl border border-coffee-200 text-xs">
+            <li><strong>Origin:</strong> Western Highlands &amp; Nebilyer Valley, PNG</li>
+            <li><strong>Roast Level:</strong> Dark-Medium (Agtron #48)</li>
+            <li><strong>Acidity / Body:</strong> Low-Medium Acidity / Heavy Syrupy Body</li>
+            <li><strong>SKU Formats:</strong> 12g Single-Serve Sachets (Box of 20 / Carton of 24), 250g Ground Pouch, 1kg Whole Bean</li>
+            <li><strong>Shelf Life:</strong> 18 Months (Nitrogen-Flushed Foil Barrier)</li>
+          </ul>
+        `
+      },
+      nebilyer: {
+        badge: 'Single-Origin Specialty Reserve',
+        title: 'Nebilyer Estate Reserve — Cupping Sheet',
+        html: `
+          <p><strong>Overview:</strong> Sourced exclusively from partner smallholder blocks above 1,800m in the upper Nebilyer River catchment.</p>
+          <ul class="space-y-2 bg-cream p-4 rounded-xl border border-coffee-200 text-xs">
+            <li><strong>Altitude:</strong> 1,800m – 1,950m MASL</li>
+            <li><strong>Process:</strong> Fully Washed &amp; Raised-Bed Sun Dried</li>
+            <li><strong>Cupping Score:</strong> 86.5 – 87.25 SCA Points</li>
+            <li><strong>Tasting Profile:</strong> Wildflower honey, yellow plum, sweet citrus, silky caramel finish</li>
+            <li><strong>SKU Formats:</strong> 250g &amp; 500g Degassing Valve Pouches, 1kg Roaster Reserve</li>
+          </ul>
+        `
+      },
+      goldcrest: {
+        badge: 'Hospitality & Espresso Program',
+        title: 'Togoba Gold Crest — Barista Blend',
+        html: `
+          <p><strong>Overview:</strong> Developed with specialty baristas for consistent extraction across commercial espresso equipment in hotels, cafés, and corporate offices.</p>
+          <ul class="space-y-2 bg-cream p-4 rounded-xl border border-coffee-200 text-xs">
+            <li><strong>Roast Profile:</strong> Medium-Dark Espresso Roast</li>
+            <li><strong>Milk Pairing:</strong> Cuts cleanly through flat whites and lattes with toasted almond and milk chocolate notes</li>
+            <li><strong>Packaging:</strong> 1kg &amp; 5kg One-Way Valve Bags</li>
+          </ul>
+        `
+      },
+      greenbeans: {
+        badge: 'Export Green Bean Specification',
+        title: 'Western Highlands Green Arabica (FOB Lae)',
+        html: `
+          <p><strong>Overview:</strong> Export-ready PNG green coffee graded at our Togoba dry mill and shipped via Lae Port to specialty roasters worldwide.</p>
+          <ul class="space-y-2 bg-cream p-4 rounded-xl border border-coffee-200 text-xs">
+            <li><strong>Grades:</strong> Nebilyer AA, PNG AX, PSC, and Y1</li>
+            <li><strong>Moisture / Water Activity:</strong> 10.5% – 11.5% / &lt; 0.60 aw</li>
+            <li><strong>Packaging:</strong> 60kg Jute Bags with GrainPro Hermetic Liners (320 bags per 20ft FCL)</li>
+          </ul>
+        `
+      }
+    };
+
+    const newsArticles = [
+      {
+        badge: 'Plant Development • November 2026',
+        title: 'Togoba Kofi Commissions High-Capacity Roaster & Sachet Packaging Line',
+        html: `
+          <p>Togoba Kofi Limited has officially commissioned its Phase III manufacturing expansion at its Togoba headquarters outside Mount Hagen.</p>
+          <p>The upgrade introduces a high-efficiency commercial drum roaster paired with an automated multi-lane nitrogen-flushed sachet packing machine—tripling daily output for <strong>Nambawan Shot</strong> while creating 28 new skilled technical roles for Western Highlands youth.</p>
+          <p>“Value addition inside Papua New Guinea is central to our mission,” noted Managing Director Joseph Kagl. “Every sachet and roasted bag packed at Togoba keeps skilled manufacturing jobs and economic value right here in the Highlands.”</p>
+        `
+      },
+      {
+        badge: 'Harvest & Quality • September 2026',
+        title: '2026 Nebilyer Reserve Harvest Achieves Record 87.25 Cupping Score',
+        html: `
+          <p>Following optimal volcanic soil moisture and cool highland nights throughout the 2026 main flush, our Q-Grader cupping lab recorded an average score of <strong>87.25 points</strong> across upper Nebilyer Valley microlots.</p>
+          <p>Partner cooperatives who participated in our selective red-cherry picking bonuses delivered exceptional density and floral clarity, with initial export allocations already reserved by specialty roasters in Australia, Japan, and Europe.</p>
+        `
+      },
+      {
+        badge: 'Sustainability Infrastructure • July 2026',
+        title: 'Closed-Loop Water Filtration Installed at Togoba Central Wet Mill',
+        html: `
+          <p>As part of our environmental commitment to the Nebilyer watershed, Togoba Kofi has completed installation of a closed-loop eco-pulping recirculation and vetiver bio-filtration system.</p>
+          <p>The system cuts freshwater intake per tonne of parchment by 75% while converting nutrient-rich pulp solids into organic compost distributed free to smallholder growers.</p>
+        `
+      }
+    ];
+
+    function openProductDetail(key) {
+      const item = productSpecs[key];
+      if (!item) return;
+      document.getElementById('detail-modal-badge').textContent = item.badge;
+      document.getElementById('detail-modal-title').textContent = item.title;
+      document.getElementById('detail-modal-body').innerHTML = item.html;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openNewsModal(idx) {
+      const article = newsArticles[idx];
+      if (!article) return;
+      document.getElementById('detail-modal-badge').textContent = article.badge;
+      document.getElementById('detail-modal-title').textContent = article.title;
+      document.getElementById('detail-modal-body').innerHTML = article.html;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 6. Trade & Wholesale Modal Controls
+    function openTradeModal(subject) {
+      document.getElementById('trade-modal-title').textContent = subject || 'Wholesale & Trade Inquiry';
+      document.getElementById('trade-success-banner').classList.add('hidden');
+      const modal = document.getElementById('trade-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTradeModal() {
+      const modal = document.getElementById('trade-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitTradeForm(e) {
+      e.preventDefault();
+      document.getElementById('trade-success-banner').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // 7. Newsletter Form Handler
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const feedback = document.getElementById('newsletter-feedback');
+      feedback.textContent = `Subscribed (${emailInput.value}) to Togoba Kofi harvest & market updates.`;
+      feedback.classList.remove('hidden');
+      emailInput.value = '';
+    }
+  </script>
+</body>
+</html>
